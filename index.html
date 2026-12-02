@@ -45,3 +45,1878 @@
       position: fixed;
       top: 14px;
       left: 14px;
+      right: 14px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      pointer-events: auto;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+    }
+
+    .brand-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .pov-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .btn.active {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #60a5fa;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-success { background: rgba(22, 163, 74, 0.85); border-color: #4ade80; }
+    .btn-success:hover { background: rgba(22, 163, 74, 1); }
+    .btn-warn { background: rgba(217, 119, 6, 0.85); border-color: #fbbf24; }
+    .btn-warn:hover { background: rgba(217, 119, 6, 1); }
+    .btn-danger { background: rgba(220, 38, 38, 0.85); border-color: #f87171; }
+    .btn-danger:hover { background: rgba(220, 38, 38, 1); }
+
+    /* ======================== DASHBOARD SIMULATION OVERLAY ======================== */
+    .dashboard-panel {
+      width: 360px;
+      max-width: calc(100vw - 28px);
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .dash-header span.ver {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .clock-box {
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-gold);
+      letter-spacing: 1px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .sim-controls .btn {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+
+    .speed-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .speed-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .speed-row strong {
+      color: var(--text);
+      min-width: 34px;
+      text-align: right;
+    }
+
+    .floor-toggle {
+      width: 100%;
+      font-size: 11.5px;
+      padding: 5px 8px;
+      background: rgba(51, 65, 85, 0.7);
+      margin-bottom: 6px;
+    }
+
+    .floor-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+      max-height: 205px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .floor-list.hidden {
+      display: none;
+    }
+
+    .floor-item {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .floor-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+
+    .floor-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .floor-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    /* ======================== TELEMETRY & CONTROLS HINT ======================== */
+    .hud-bottom-left {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .telemetry {
+      font-size: 12px;
+      color: #e2e8f0;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .telemetry span strong {
+      color: var(--accent-gold);
+    }
+
+    .controls-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    kbd {
+      background: rgba(51, 65, 85, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      color: #fff;
+      font-family: monospace;
+    }
+
+    /* ======================== DIALOG OVERLAY (SCENE 6) ======================== */
+    .dialog-overlay {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 20;
+      width: min(620px, calc(100vw - 32px));
+      background: rgba(15, 23, 42, 0.94);
+      border: 2px solid var(--accent-gold);
+      border-radius: 16px;
+      padding: 14px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .dialog-overlay.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .dialog-speaker {
+      display: inline-block;
+      background: var(--accent-gold);
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .dialog-text {
+      font-size: 15px;
+      line-height: 1.5;
+      color: #f8fafc;
+      font-weight: 500;
+    }
+
+    @media (max-width: 820px) {
+      .hud-top { flex-direction: column; align-items: stretch; }
+      .dashboard-panel { width: 100%; }
+      .hud-bottom-left { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- HUD TOP: POV SWITCHER + DASHBOARD SIMULASI -->
+  <div class="hud-top">
+    <div class="panel">
+      <div class="brand-title">
+        <span class="brand-badge">UPI 3D</span>
+        <h1>SMART PARKING UPI — Simulasi Interaktif</h1>
+      </div>
+      <div class="pov-group">
+        <button id="btn-pov-rani" class="btn active">1. POV Rani (Motor)</button>
+        <button id="btn-pov-asep" class="btn">2. POV Pak Asep (Pos)</button>
+        <button id="btn-pov-drone" class="btn">3. POV Drone (Udara)</button>
+      </div>
+    </div>
+
+    <div class="panel dashboard-panel">
+      <div class="dash-header">
+        <span class="ver">SMART PARKING UPI v4.3</span>
+        <div class="clock-box" id="hud-clock">06:00</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Slot</div>
+          <div class="kpi-val" id="hud-total">2800</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Terisi</div>
+          <div class="kpi-val" id="hud-used" style="color:#38bdf8;">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Kosong</div>
+          <div class="kpi-val" id="hud-free" style="color:#4ade80;">2800</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Keterisian</div>
+          <div class="kpi-val" id="hud-pct">0.0%</div>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <button id="btn-start" class="btn btn-success">Mulai</button>
+        <button id="btn-pause" class="btn btn-warn">Jeda</button>
+        <button id="btn-reset" class="btn btn-danger">Reset</button>
+      </div>
+
+      <div class="sim-controls" style="margin-bottom:8px;">
+        <button id="btn-in" class="btn">+ Motor Masuk</button>
+        <button id="btn-out" class="btn">- Motor Keluar</button>
+      </div>
+
+      <div class="speed-row">
+        <span>Kecepatan</span>
+        <input id="slider-speed" type="range" min="1" max="10" step="1" value="3" />
+        <strong id="speed-label">3x</strong>
+      </div>
+
+      <button id="btn-toggle-floors" class="btn floor-toggle">Tampilkan Kapasitas 14 Lantai (7b - 1a) ▼</button>
+      <div id="hud-floor-list" class="floor-list hidden"></div>
+    </div>
+  </div>
+
+  <!-- HUD BOTTOM-LEFT: TELEMETRI & KONTROL -->
+  <div class="hud-bottom-left">
+    <div class="panel telemetry">
+      <span>Posisi Rani: <strong id="tel-pos">X: 3.5, Y: 0.0, Z: 13.0</strong></span>
+      <span>Lokasi: <strong id="tel-zone">Gerbang Masuk</strong></span>
+      <span>Jarak ke Pak Asep: <strong id="tel-dist">8.4 m</strong></span>
+    </div>
+    <div class="panel controls-hint">
+      <div><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> / Panah: Kemudikan Motor Rani &nbsp;|&nbsp; <kbd>Shift</kbd>: Gas Cepat &nbsp;|&nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>: Ganti POV</div>
+      <div>Dekati Pak Asep (&lt; 5m) di pos gerbang untuk mendengar arahan parkir (Scene 6).</div>
+    </div>
+  </div>
+
+  <!-- DIALOG OVERLAY (SCENE 6) -->
+  <div id="dialog-overlay" class="dialog-overlay">
+    <div class="dialog-speaker">PAK ASEP — Petugas Parkir</div>
+    <div class="dialog-text">"Selamat pagi, silakan menuju lantai 4. Masih tersedia tempat parkir di sana."</div>
+  </div>
+
+  <!-- Three.js r128 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    'use strict';
+
+    /* ============================================================================
+     * KONSTANTA ARSITEKTUR & PARAMETER MATEMATIKA DUNIA 3D
+     * ============================================================================ */
+    const CENTER_X = 0;
+    const CENTER_Z = -16;            // Pusat lingkaran ramp & gedung semi-oval
+    const FLOOR_COUNT = 7;           // 7 tingkat: Y = 0, 4, 8, 12, 16, 20, 24
+    const FLOOR_HEIGHT = 4.0;
+    const SLAB_THICKNESS = 0.32;
+
+    // Ramp spiral menggunakan radius konsisten R_RAMP agar sudut & jarak selalu presisi
+    const R_RAMP = 11.0;
+    const RAMP_HALF_WIDTH = 2.2;     // Lebar jalur ramp = 4.4 meter (radius 8.8 .. 13.2)
+    const RAMP_TURNS = 6;            // 6 putaran penuh menghubungkan Lantai 1 (Y=0) ke Lantai 7 (Y=24)
+    const RAMP_U_MAX = RAMP_TURNS * 2 * Math.PI;
+
+    // Dek parkir semi-oval mengelilingi ramp (sayap A = kiri, sayap B = kanan)
+    const R_DECK_IN = 15.0;
+    const R_DECK_OUT = 33.5;
+    const OVAL_Z_SCALE = 1.12;       // Sedikit lonjong (semi-oval) ke arah -Z
+
+    // Ukuran roda motor untuk offset anti-melayang
+    const WHEEL_RADIUS = 0.28;
+    const RANI_EYE_HEIGHT = 1.6;     // Ketinggian kamera POV Rani tepat di atas motor
+
+    // Posisi Pak Asep sesuai instruksi (X: 6, Y: 1.6, Z: 5)
+    const PAK_ASEP_POS = new THREE.Vector3(6, 0, 5);
+    const PAK_ASEP_CAM_Y = 1.6;
+
+    /* ============================================================================
+     * 1. INISIALISASI SCENE, RENDERER, KAMERA, PENCAHAYAAN PAGI UPI
+     * ============================================================================ */
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87ceeb);
+    scene.fog = new THREE.FogExp2(0x9bd0eb, 0.0052);
+
+    const camera = new THREE.PerspectiveCamera(64, window.innerWidth / window.innerHeight, 0.1, 320);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.appendChild(renderer.domElement);
+
+    // Cahaya matahari pagi (Scene 1: Pagi di Kampus UPI)
+    const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x334155, 0.72);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xfff4d6, 1.05);
+    sunLight.position.set(55, 72, 42);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 10;
+    sunLight.shadow.camera.far = 200;
+    const dShadow = 55;
+    sunLight.shadow.camera.left = -dShadow;
+    sunLight.shadow.camera.right = dShadow;
+    sunLight.shadow.camera.top = dShadow;
+    sunLight.shadow.camera.bottom = -dShadow;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    /* ============================================================================
+     * 2. LINGKUNGAN KAMPUS, JALAN MASUK, & POS PAK ASEP
+     * ============================================================================ */
+    // Tanah kampus (rumput hijau)
+    const groundGeo = new THREE.PlaneGeometry(260, 260);
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x3f6e3a, roughness: 0.95 });
+    const ground = new THREE.Mesh(groundGeo, groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.02;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Pelataran aspal utama (Y = 0 tepat di atas rumput)
+    const plazaMat = new THREE.MeshStandardMaterial({ color: 0x2b313c, roughness: 0.88 });
+    const plaza = new THREE.Mesh(new THREE.BoxGeometry(92, 0.2, 92), plazaMat);
+    plaza.position.set(0, -0.1, -8);
+    plaza.receiveShadow = true;
+    scene.add(plaza);
+
+    // Jalan masuk gerbang menuju pos Pak Asep & bangunan parkir
+    const roadMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.85 });
+    const entryRoad = new THREE.Mesh(new THREE.BoxGeometry(10, 0.22, 34), roadMat);
+    entryRoad.position.set(2.0, -0.1, 14);
+    entryRoad.receiveShadow = true;
+    scene.add(entryRoad);
+
+    // Garis tengah jalan putus-putus
+    const whiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+    for (let z = -2; z <= 28; z += 4.5) {
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.02, 2.2), whiteMat);
+      dash.position.set(2.0, 0.015, z);
+      scene.add(dash);
+    }
+
+    // Gapura Gerbang "SMART PARKING UPI"
+    function createSignTexture(title, subtitle, bgColor = '#0f172a', accent = '#facc15') {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 10;
+      ctx.strokeRect(10, 10, c.width - 20, c.height - 20);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 74px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(title, c.width / 2, 118);
+      ctx.fillStyle = accent;
+      ctx.font = 'bold 42px Segoe UI, sans-serif';
+      ctx.fillText(subtitle, c.width / 2, 188);
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    const gatePillarMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.6 });
+    const gateLeft = new THREE.Mesh(new THREE.BoxGeometry(0.9, 5.2, 0.9), gatePillarMat);
+    gateLeft.position.set(-3.5, 2.6, 17);
+    gateLeft.castShadow = true;
+    scene.add(gateLeft);
+
+    const gateRight = new THREE.Mesh(new THREE.BoxGeometry(0.9, 5.2, 0.9), gatePillarMat);
+    gateRight.position.set(7.5, 2.6, 17);
+    gateRight.castShadow = true;
+    scene.add(gateRight);
+
+    const gateBannerMat = new THREE.MeshStandardMaterial({
+      map: createSignTexture('SMART PARKING UPI', 'GEDUNG PARKIR TERPADU • 7 TINGKAT (2800 SLOT)'),
+      roughness: 0.4
+    });
+    const gateBanner = new THREE.Mesh(new THREE.BoxGeometry(12.2, 2.1, 0.6), gateBannerMat);
+    gateBanner.position.set(2.0, 5.3, 17);
+    gateBanner.castShadow = true;
+    scene.add(gateBanner);
+
+    // Gedung Kuliah Latar Belakang & Karakter Dito (Referensi Scene 3 & 6)
+    const campusBuilding = new THREE.Mesh(
+      new THREE.BoxGeometry(28, 12, 14),
+      new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.7 })
+    );
+    campusBuilding.position.set(-28, 6, 22);
+    campusBuilding.castShadow = true;
+    campusBuilding.receiveShadow = true;
+    scene.add(campusBuilding);
+
+    const campusBanner = new THREE.Mesh(
+      new THREE.BoxGeometry(14, 2.2, 0.3),
+      new THREE.MeshStandardMaterial({ map: createSignTexture('GEDUNG KULIAH UPI', 'KAMPUS BUMI SILIWANGI', '#1e3a8a', '#38bdf8') })
+    );
+    campusBanner.position.set(-28, 10.5, 14.9);
+    scene.add(campusBanner);
+
+    // Karakter sederhana (kepala Sphere + badan Box) untuk Pak Asep dan Dito
+    function createHumanoid(shirtColor, pantsColor, headColor = 0xf1c27d) {
+      const g = new THREE.Group();
+      const legMat = new THREE.MeshStandardMaterial({ color: pantsColor, roughness: 0.8 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.7 });
+      const headMat = new THREE.MeshStandardMaterial({ color: headColor, roughness: 0.6 });
+
+      const legL = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.78, 0.22), legMat);
+      legL.position.set(-0.14, 0.39, 0);
+      const legR = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.78, 0.22), legMat);
+      legR.position.set(0.14, 0.39, 0);
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.68, 0.3), shirtMat);
+      torso.position.set(0, 1.12, 0);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 16), headMat);
+      head.position.set(0, 1.66, 0);
+
+      [legL, legR, torso, head].forEach(m => { m.castShadow = true; g.add(m); });
+      return g;
+    }
+
+    const pakAsepMesh = createHumanoid(0x1d4ed8, 0x0f172a);
+    pakAsepMesh.position.copy(PAK_ASEP_POS);
+    pakAsepMesh.rotation.y = Math.PI; // Menghadap ke -Z (meja & monitor)
+    scene.add(pakAsepMesh);
+
+    const ditoMesh = createHumanoid(0x10b981, 0x1e293b);
+    ditoMesh.position.set(-16, 0, 16);
+    ditoMesh.rotation.y = 0.6;
+    scene.add(ditoMesh);
+
+    /* ============================================================================
+     * 3. MEJA & MONITOR 3D PAK ASEP (CanvasTexture DASHBOARD MIRIP WEB ASLI)
+     * ============================================================================ */
+    const deskGroup = new THREE.Group();
+    deskGroup.position.set(6, 0, 3.25); // Tepat di depan Pak Asep (X:6, Y:1.6, Z:5 menghadap -Z)
+
+    const woodMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.6 });
+    const metalMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4, metalness: 0.4 });
+
+    // Meja kerja (tinggi permukaan 0.8m)
+    const tableTop = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.08, 1.0), woodMat);
+    tableTop.position.set(0, 0.78, 0);
+    tableTop.castShadow = true;
+    tableTop.receiveShadow = true;
+    deskGroup.add(tableTop);
+
+    [[-0.9, -0.4], [0.9, -0.4], [-0.9, 0.4], [0.9, 0.4]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.76, 0.08), metalMat);
+      leg.position.set(lx, 0.38, lz);
+      leg.castShadow = true;
+      deskGroup.add(leg);
+    });
+
+    // Atap pos jaga sederhana di atas Pak Asep & meja
+    const boothRoof = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 3.4), new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.5 }));
+    boothRoof.position.set(0, 2.75, 0.8);
+    boothRoof.castShadow = true;
+    deskGroup.add(boothRoof);
+
+    [[-1.4, -0.7], [1.4, -0.7], [-1.4, 2.3], [1.4, 2.3]].forEach(([px, pz]) => {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.75, 0.12), metalMat);
+      post.position.set(px, 1.375, pz);
+      deskGroup.add(post);
+    });
+
+    // Stand & Bodi Monitor 3D (BoxGeometry)
+    const monitorStand = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.22, 0.12), metalMat);
+    monitorStand.position.set(0, 0.92, 0);
+    deskGroup.add(monitorStand);
+
+    const monitorBase = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.04, 0.3), metalMat);
+    monitorBase.position.set(0, 0.84, 0);
+    deskGroup.add(monitorBase);
+
+    // CanvasTexture untuk layar monitor SMART PARKING UPI v4.3
+    const monitorCanvas = document.createElement('canvas');
+    monitorCanvas.width = 1024;
+    monitorCanvas.height = 640;
+    const mCtx = monitorCanvas.getContext('2d');
+    const monitorTexture = new THREE.CanvasTexture(monitorCanvas);
+    monitorTexture.minFilter = THREE.LinearFilter;
+    monitorTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+    const bezelMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 });
+    const screenMat = new THREE.MeshBasicMaterial({ map: monitorTexture });
+    const monitorMaterials = [
+      bezelMat,   // +X
+      bezelMat,   // -X
+      bezelMat,   // +Y
+      bezelMat,   // -Y
+      screenMat,  // +Z (menghadap ke Pak Asep di Z = 5)
+      bezelMat    // -Z
+    ];
+    const monitorBox = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.95, 0.08), monitorMaterials);
+    monitorBox.position.set(0, 1.42, 0);
+    monitorBox.rotation.x = -0.08; // Sedikit mendongak ke arah mata Pak Asep (Y=1.6)
+    monitorBox.castShadow = true;
+    deskGroup.add(monitorBox);
+    scene.add(deskGroup);
+
+    /* ============================================================================
+     * 4. ARSITEKTUR GEDUNG 7 TINGKAT SEMI-OVAL + SPIRAL RAMP (ANTI-MELAYANG)
+     *    (Menyerupai Gedung Parkir UPI: parapet beton abu-abu terang, pilar silinder
+     *     kuning-oranye, fasad gerbang "MASUK GEDUNG PARKIR", & toren air atap)
+     * ============================================================================ */
+    const buildingGroup = new THREE.Group();
+    scene.add(buildingGroup);
+
+    const concreteMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.85 });
+    const facadeConcreteMat = new THREE.MeshStandardMaterial({ color: 0xd1d5db, roughness: 0.72 });
+    const bridgeMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.82 });
+    const yellowPillarMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45 });
+    const rampSurfaceMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+    const curbMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 });
+
+    // Tekstur spanduk merah-putih "MASUK GEDUNG PARKIR" (sesuai Gambar 1)
+    function createEntranceBannerTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1280;
+      c.height = 320;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      // Header merah "MASUK GEDUNG PARKIR"
+      ctx.fillStyle = '#dc2626';
+      ctx.fillRect(0, 0, c.width, 96);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 54px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MASUK GEDUNG PARKIR', c.width / 2, 66);
+
+      // 5 lajur masuk dengan panah merah ke bawah
+      const lanes = [
+        ['UMUM', '& MITRA'],
+        ['CIVITAS AKADEMIKA', '& TENDIK'],
+        ['CIVITAS AKADEMIKA', '& TENDIK'],
+        ['CIVITAS AKADEMIKA', '& TENDIK'],
+        ['CIVITAS AKADEMIKA', '& TENDIK']
+      ];
+      const colW = c.width / lanes.length;
+      lanes.forEach((lbl, idx) => {
+        const cx = idx * colW + colW / 2;
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(idx * colW, 96, colW, 224);
+
+        ctx.fillStyle = '#1e293b';
+        ctx.font = 'bold 21px Segoe UI, sans-serif';
+        ctx.fillText(lbl[0], cx, 146);
+        ctx.fillText(lbl[1], cx, 174);
+
+        // Panah merah ke bawah
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(cx - 14, 198, 28, 44);
+        ctx.beginPath();
+        ctx.moveTo(cx - 34, 240);
+        ctx.lineTo(cx + 34, 240);
+        ctx.lineTo(cx, 288);
+        ctx.closePath();
+        ctx.fill();
+      });
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // Helper: Konversi koordinat polar semi-oval (pusat di CENTER_X, CENTER_Z)
+    // theta = 0 -> kanan (+X), theta = PI/2 -> belakang (-Z), theta = PI -> kiri (-X)
+    function ovalPos(r, theta) {
+      return {
+        x: CENTER_X + r * Math.cos(theta),
+        z: CENTER_Z - r * OVAL_Z_SCALE * Math.sin(theta)
+      };
+    }
+
+    // Membangun bentuk 2D semi-oval untuk ExtrudeGeometry agar permukaan atas tepat di Y = floorY
+    function createSemiOvalDeckGeometry(rIn, rOut, thetaStart, thetaEnd, segments = 48) {
+      const shape = new THREE.Shape();
+      // Busur luar dari thetaStart ke thetaEnd
+      for (let i = 0; i <= segments; i++) {
+        const th = thetaStart + (i / segments) * (thetaEnd - thetaStart);
+        const px = rOut * Math.cos(th);
+        const py = rOut * OVAL_Z_SCALE * Math.sin(th);
+        if (i === 0) shape.moveTo(px, py);
+        else shape.lineTo(px, py);
+      }
+      // Busur dalam kembali dari thetaEnd ke thetaStart
+      for (let i = segments; i >= 0; i--) {
+        const th = thetaStart + (i / segments) * (thetaEnd - thetaStart);
+        const px = rIn * Math.cos(th);
+        const py = rIn * OVAL_Z_SCALE * Math.sin(th);
+        shape.lineTo(px, py);
+      }
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, {
+        depth: SLAB_THICKNESS,
+        bevelEnabled: false,
+        curveSegments: segments
+      });
+      // RotateX(-PI/2) memetakan shape (X, Y) ke (X, 0, -Y), dengan extrude depth mengarah ke +Y
+      geo.rotateX(-Math.PI / 2);
+      // Geser turun sebesar SLAB_THICKNESS sehingga permukaan ATAS berada tepat di Y = 0 lokal!
+      geo.translate(0, -SLAB_THICKNESS, 0);
+      return geo;
+    }
+
+    const deckGeometry = createSemiOvalDeckGeometry(R_DECK_IN, R_DECK_OUT, 0.02, Math.PI - 0.02, 56);
+    const floorStatusMeshes = {}; // Menyimpan indikator warna status lantai (Scene 4D)
+
+    // Array presisi posisi sudut garis parkir & pilar kuning per sayap
+    const WING_B_BAYS = []; // Sayap kanan (theta 0.14 .. PI/2 - 0.16)
+    const WING_A_BAYS = []; // Sayap kiri (theta PI/2 + 0.16 .. PI - 0.14)
+    const BAY_COUNT_PER_WING = 10;
+
+    for (let i = 0; i < BAY_COUNT_PER_WING; i++) {
+      const t = (i + 0.5) / BAY_COUNT_PER_WING;
+      WING_B_BAYS.push(0.14 + t * (Math.PI / 2 - 0.30));
+      WING_A_BAYS.push(Math.PI / 2 + 0.16 + t * (Math.PI / 2 - 0.30));
+    }
+
+    const PILLAR_ANGLES = [0.06, 0.42, 0.78, 1.14, 1.44, 1.70, 2.00, 2.36, 2.72, 3.08];
+    const PILLAR_RADII = [15.5, 25.0, 32.8];
+
+    // Menyimpan transformasi motor statis untuk InstancedMesh (presisi di tengah garis parkir)
+    const staticBikeTransforms = [];
+
+    for (let lvl = 0; lvl < FLOOR_COUNT; lvl++) {
+      const floorY = lvl * FLOOR_HEIGHT; // Y = 0, 4, 8, 12, 16, 20, 24
+
+      // 1) Pelat Lantai Semi-Oval (permukaan atas tepat di Y = floorY)
+      const deckMesh = new THREE.Mesh(deckGeometry, concreteMat);
+      deckMesh.position.set(CENTER_X, floorY, CENTER_Z);
+      deckMesh.receiveShadow = true;
+      deckMesh.castShadow = lvl > 0;
+      buildingGroup.add(deckMesh);
+
+      // 2) Jembatan penghubung antara spiral ramp (x=-11, z=-16) dan Sayap A dek parkir (x=-15, z=-16)
+      // Permukaan atas jembatan berada tepat di Y = floorY
+      const bridgeMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(4.6, SLAB_THICKNESS, 5.2),
+        bridgeMat
+      );
+      bridgeMesh.position.set(CENTER_X - 13.3, floorY - SLAB_THICKNESS / 2, CENTER_Z);
+      bridgeMesh.receiveShadow = true;
+      buildingGroup.add(bridgeMesh);
+
+      // 3) Parapet beton abu-abu terang di tepi luar lantai atas (menyerupai Gambar 2 & 3)
+      if (lvl > 0) {
+        for (let s = 0; s < 32; s++) {
+          const th0 = 0.02 + (s / 32) * (Math.PI - 0.04);
+          const th1 = 0.02 + ((s + 1) / 32) * (Math.PI - 0.04);
+          const p0 = ovalPos(R_DECK_OUT - 0.18, th0);
+          const p1 = ovalPos(R_DECK_OUT - 0.18, th1);
+          const segLen = Math.hypot(p1.x - p0.x, p1.z - p0.z) + 0.08;
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.22, segLen), facadeConcreteMat);
+          rail.position.set((p0.x + p1.x) / 2, floorY + 0.44, (p0.z + p1.z) / 2);
+          rail.rotation.y = Math.atan2(p1.x - p0.x, p1.z - p0.z);
+          rail.castShadow = true;
+          rail.receiveShadow = true;
+          buildingGroup.add(rail);
+        }
+
+        // Fasad parapet depan & samping penghubung ke lobi gerbang (Gambar 3)
+        const frontParapet = new THREE.Mesh(new THREE.BoxGeometry(67.2, 1.24, 0.34), facadeConcreteMat);
+        frontParapet.position.set(CENTER_X, floorY + 0.44, -1.8);
+        frontParapet.castShadow = true;
+        frontParapet.receiveShadow = true;
+        buildingGroup.add(frontParapet);
+
+        [-33.35, 33.35].forEach(sx => {
+          const sideParapet = new THREE.Mesh(new THREE.BoxGeometry(0.34, 1.24, 14.3), facadeConcreteMat);
+          sideParapet.position.set(sx, floorY + 0.44, -8.9);
+          sideParapet.castShadow = true;
+          buildingGroup.add(sideParapet);
+        });
+
+        // Kolom silinder fasad depan: beton abu-abu terang di lantai dasar, kuning-oranye di tingkat atas (Gambar 1 & 3)
+        [-32, -24, -16, -7.6, 7.6, 16, 24, 32].forEach(fx => {
+          const isGroundCol = (lvl === 1);
+          const colMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(isGroundCol ? 0.50 : 0.42, isGroundCol ? 0.50 : 0.42, FLOOR_HEIGHT - 0.2, 16),
+            isGroundCol ? facadeConcreteMat : yellowPillarMat
+          );
+          colMesh.position.set(fx, floorY - FLOOR_HEIGHT / 2 + 0.2, -1.8);
+          colMesh.castShadow = true;
+          buildingGroup.add(colMesh);
+        });
+      }
+
+      // 4) Pilar Silinder Kuning berjejer rapi di setiap tingkat
+      if (lvl < FLOOR_COUNT - 1) {
+        PILLAR_ANGLES.forEach(th => {
+          PILLAR_RADII.forEach(rad => {
+            const pos = ovalPos(rad, th);
+            const pillar = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.34, 0.34, FLOOR_HEIGHT - SLAB_THICKNESS, 14),
+              yellowPillarMat
+            );
+            pillar.position.set(pos.x, floorY + (FLOOR_HEIGHT - SLAB_THICKNESS) / 2, pos.z);
+            pillar.castShadow = true;
+            pillar.receiveShadow = true;
+            buildingGroup.add(pillar);
+          });
+        });
+      }
+
+      // 5) Papan penanda Lantai Sayap A (kiri) & Sayap B (kanan) + Indikator Status Warna (Scene 4D)
+      const floorNum = lvl + 1;
+      const signA = new THREE.Mesh(
+        new THREE.BoxGeometry(3.8, 1.15, 0.16),
+        new THREE.MeshBasicMaterial({ map: createSignTexture(`LANTAI ${floorNum}A`, 'SAYAP KIRI • 200 SLOT', '#0f172a', '#38bdf8') })
+      );
+      signA.position.set(CENTER_X - 24, floorY + 2.55, CENTER_Z - 0.4);
+      buildingGroup.add(signA);
+
+      const signB = new THREE.Mesh(
+        new THREE.BoxGeometry(3.8, 1.15, 0.16),
+        new THREE.MeshBasicMaterial({ map: createSignTexture(`LANTAI ${floorNum}B`, 'SAYAP KANAN • 200 SLOT', '#0f172a', '#facc15') })
+      );
+      signB.position.set(CENTER_X + 24, floorY + 2.55, CENTER_Z - 0.4);
+      buildingGroup.add(signB);
+
+      // Lampu indikator warna per lantai (Hijau / Kuning / Merah)
+      const indMatA = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+      const indA = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.24, 0.28), indMatA);
+      indA.position.set(CENTER_X - 24, floorY + 0.12, CENTER_Z - 0.15);
+      buildingGroup.add(indA);
+      floorStatusMeshes[`${floorNum}a`] = indMatA;
+
+      const indMatB = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+      const indB = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.24, 0.28), indMatB);
+      indB.position.set(CENTER_X + 24, floorY + 0.12, CENTER_Z - 0.15);
+      buildingGroup.add(indB);
+      floorStatusMeshes[`${floorNum}b`] = indMatB;
+
+      // 6) Garis Parkir Putih & Motor Statis TEPAT di tengah garis parkir (perulangan array presisi)
+      const bayRows = [
+        { rCenter: 17.5, rStart: 16.2, rEnd: 18.8, facingOut: true },
+        { rCenter: 29.2, rStart: 27.8, rEnd: 30.6, facingOut: false }
+      ];
+
+      const processWing = (bayAngles, wingKey) => {
+        bayAngles.forEach((th, idx) => {
+          bayRows.forEach((row, rowIdx) => {
+            const halfStep = 0.048;
+            // Dua garis pembatas kiri & kanan slot parkir
+            [-halfStep, halfStep].forEach(offset => {
+              const pIn = ovalPos(row.rStart, th + offset);
+              const pOut = ovalPos(row.rEnd, th + offset);
+              const len = Math.hypot(pOut.x - pIn.x, pOut.z - pIn.z);
+              const line = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, len), whiteMat);
+              line.position.set((pIn.x + pOut.x) / 2, floorY + 0.012, (pIn.z + pOut.z) / 2);
+              line.rotation.y = Math.atan2(pOut.x - pIn.x, pOut.z - pIn.z);
+              buildingGroup.add(line);
+            });
+
+            // Penempatan motor statis secara deterministik tepat di tengah garis parkir
+            // (Menyisakan beberapa slot kosong, termasuk di Lantai 4 agar sesuai Scene 6!)
+            const shouldPark = (lvl !== 3 || (idx + rowIdx) % 3 === 0) && ((idx + lvl + rowIdx) % 5 !== 0);
+            if (shouldPark) {
+              const pIn = ovalPos(row.rStart, th);
+              const pOut = ovalPos(row.rEnd, th);
+              const mid = ovalPos(row.rCenter, th);
+              const yaw = row.facingOut
+                ? Math.atan2(pOut.x - pIn.x, pOut.z - pIn.z)
+                : Math.atan2(pIn.x - pOut.x, pIn.z - pOut.z);
+
+              staticBikeTransforms.push({
+                x: mid.x,
+                y: floorY, // Alas roda tepat menyentuh permukaan lantai (anti-melayang)
+                z: mid.z,
+                yaw: yaw,
+                colorIdx: (lvl * 7 + idx * 3 + rowIdx) % 6
+              });
+            }
+          });
+        });
+      };
+
+      processWing(WING_A_BAYS, 'a');
+      processWing(WING_B_BAYS, 'b');
+    }
+
+    /* ============================================================================
+     * 5. PEMBANGUNAN JALUR RAMP SPIRAL (MATEMATIKA SIN/COS & PITCH PRESISI)
+     * ============================================================================
+     * Penjelasan Logika Matematika Ramp:
+     * - Parameter sudut spiral u berjalan dari 0 (Lantai 1, Y=0) ke 12*PI (Lantai 7, Y=24).
+     * - Setiap 2*PI (1 putaran penuh) menaikkan ketinggian tepat 4 meter (1 tingkat).
+     * - Koordinat horizontal memakai radius konsisten R_RAMP = 11.0:
+     *     th(u) = PI - u
+     *     x(u)  = CENTER_X + R_RAMP * cos(th)
+     *     z(u)  = CENTER_Z - R_RAMP * sin(th)
+     *     y(u)  = (u / (2*PI)) * FLOOR_HEIGHT
+     * - Untuk setiap segmen antara titik P0(x0,y0,z0) dan P1(x1,y1,z1):
+     *     dx = x1 - x0, dy = y1 - y0, dz = z1 - z0
+     *     horizDist = sqrt(dx^2 + dz^2)
+     *     yaw   = atan2(dx, dz)            -> arah hadap horizontal tangen spiral
+     *     pitch = atan2(dy, horizDist)     -> sudut kemiringan tanjakan!
+     * - Pivot segmen diletakkan di titik tengah (xMid, yMid, zMid) dengan urutan rotasi 'YXZ'
+     *   (rotation.y = yaw, rotation.x = -pitch). Anak mesh BoxGeometry digeser ke Y = -H/2
+     *   sehingga permukaan ATAS ramp berada tepat pada garis fungsi y(u)!
+     * ============================================================================ */
+    const RAMP_SEGMENTS = 240;
+    const RAMP_SLAB_H = 0.28;
+
+    function getSpiralPoint(u) {
+      const th = Math.PI - u;
+      return {
+        x: CENTER_X + R_RAMP * Math.cos(th),
+        y: (u / (2 * Math.PI)) * FLOOR_HEIGHT,
+        z: CENTER_Z - R_RAMP * Math.sin(th)
+      };
+    }
+
+    for (let i = 0; i < RAMP_SEGMENTS; i++) {
+      const u0 = (i / RAMP_SEGMENTS) * RAMP_U_MAX;
+      const u1 = ((i + 1) / RAMP_SEGMENTS) * RAMP_U_MAX;
+      const p0 = getSpiralPoint(u0);
+      const p1 = getSpiralPoint(u1);
+
+      const dx = p1.x - p0.x;
+      const dy = p1.y - p0.y;
+      const dz = p1.z - p0.z;
+      const horizDist = Math.hypot(dx, dz);
+      const segLength = Math.hypot(horizDist, dy) + 0.14; // Sedikit overlap agar mulus tanpa celah
+
+      const yaw = Math.atan2(dx, dz);
+      const pitch = Math.atan2(dy, horizDist);
+
+      const segPivot = new THREE.Group();
+      segPivot.position.set((p0.x + p1.x) / 2, (p0.y + p1.y) / 2, (p0.z + p1.z) / 2);
+      segPivot.rotation.order = 'YXZ';
+      segPivot.rotation.y = yaw;
+      segPivot.rotation.x = -pitch; // Negatif memiringkan +Z ke atas (+Y) sesuai kaidah tangan kanan Three.js
+
+      // Badan ramp digeser -RAMP_SLAB_H/2 agar permukaan atas tepat di y(u)
+      const slab = new THREE.Mesh(
+        new THREE.BoxGeometry(RAMP_HALF_WIDTH * 2, RAMP_SLAB_H, segLength),
+        rampSurfaceMat
+      );
+      slab.position.set(0, -RAMP_SLAB_H / 2, 0);
+      slab.receiveShadow = true;
+      slab.castShadow = true;
+      segPivot.add(slab);
+
+      // Pembatas tepi kiri & kanan ramp
+      [-RAMP_HALF_WIDTH + 0.1, RAMP_HALF_WIDTH - 0.1].forEach(cx => {
+        const curb = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.35, segLength), curbMat);
+        curb.position.set(cx, 0.175, 0);
+        segPivot.add(curb);
+      });
+
+      buildingGroup.add(segPivot);
+    }
+
+    // Pilar tengah penyangga spiral ramp
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2;
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 24.5, 12), yellowPillarMat);
+      col.position.set(CENTER_X + (R_RAMP - 2.3) * Math.cos(a), 12.25, CENTER_Z + (R_RAMP - 2.3) * Math.sin(a));
+      col.castShadow = true;
+      buildingGroup.add(col);
+    }
+
+    // === DETAIL VISUAL KHAS GEDUNG PARKIR UPI (GAMBAR 1, 2, 3) ===
+    // 1) Spanduk merah-putih "MASUK GEDUNG PARKIR" tepat di atas pintu masuk lantai dasar (Gambar 1)
+    const entranceBannerMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(13.6, 2.35, 0.14),
+      new THREE.MeshBasicMaterial({ map: createEntranceBannerTexture() })
+    );
+    entranceBannerMesh.position.set(0, 4.44, -1.56);
+    buildingGroup.add(entranceBannerMesh);
+
+    // 2) Ruang kaca petugas / administrasi di kiri dan kanan lobi masuk (Gambar 1 & 3)
+    const glassWallMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.2, metalness: 0.35 });
+    [-20.5, 20.5].forEach(gx => {
+      const glassPanel = new THREE.Mesh(new THREE.BoxGeometry(24.5, 3.3, 0.24), glassWallMat);
+      glassPanel.position.set(gx, 1.8, -1.8);
+      buildingGroup.add(glassPanel);
+    });
+
+    // 3) Pembatas jalur kuning & kerucut oranye di lorong gerbang masuk (Gambar 1)
+    const ENTRANCE_TOTEMS_X = [-4.2, -1.2, 1.8, 4.8];
+    const coneMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.5 });
+    ENTRANCE_TOTEMS_X.forEach(tx => {
+      const totem = new THREE.Mesh(new THREE.BoxGeometry(0.36, 1.45, 0.55), yellowPillarMat);
+      totem.position.set(tx, 0.725, -2.8);
+      totem.castShadow = true;
+      buildingGroup.add(totem);
+
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.20, 0.55, 12), coneMat);
+      cone.position.set(tx, 0.275, -1.9);
+      buildingGroup.add(cone);
+    });
+
+    // 4) Atap inti ramp tengah + 2 tangki air (toren) oranye di puncak gedung (Gambar 2)
+    const penthouseRoof = new THREE.Mesh(new THREE.BoxGeometry(13.5, 0.36, 11.5), facadeConcreteMat);
+    penthouseRoof.position.set(CENTER_X, 27.6, CENTER_Z);
+    penthouseRoof.castShadow = true;
+    buildingGroup.add(penthouseRoof);
+
+    [[-3.8, -3.5], [3.8, -3.5], [-3.8, 3.5], [3.8, 3.5]].forEach(([px, pz]) => {
+      const roofCol = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 3.6, 12), facadeConcreteMat);
+      roofCol.position.set(CENTER_X + px, 25.8, CENTER_Z + pz);
+      buildingGroup.add(roofCol);
+    });
+
+    const torenMat = new THREE.MeshStandardMaterial({ color: 0xea580c, roughness: 0.4 });
+    [-1.4, 1.4].forEach(tx => {
+      const toren = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 1.7, 16), torenMat);
+      toren.position.set(CENTER_X + tx, 28.63, CENTER_Z);
+      toren.castShadow = true;
+      buildingGroup.add(toren);
+    });
+
+    /* ============================================================================
+     * 6. MOTOR STATIS (INSTANCED MESH PRESISI) & MODEL MOTOR DINAMIS
+     * ============================================================================ */
+    const BIKE_COLORS = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b, 0x8b5cf6, 0xe2e8f0];
+
+    // Bangun InstancedMesh untuk ratusan motor statis agar ringan (60 FPS)
+    (function buildStaticMotorcycles() {
+      const count = staticBikeTransforms.length;
+      if (count === 0) return;
+
+      const wheelGeo = new THREE.CylinderGeometry(WHEEL_RADIUS, WHEEL_RADIUS, 0.14, 14);
+      wheelGeo.rotateZ(Math.PI / 2); // Roda berputar mengelilingi sumbu X saat melaju ke +Z
+      const tireMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 });
+
+      const bodyGeo = new THREE.BoxGeometry(0.46, 0.42, 1.35);
+      const bodyMat = new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.25 });
+
+      const seatGeo = new THREE.BoxGeometry(0.38, 0.14, 0.72);
+      const seatMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 });
+
+      const handleGeo = new THREE.BoxGeometry(0.66, 0.08, 0.08);
+      const handleMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.6 });
+
+      const instFrontWheel = new THREE.InstancedMesh(wheelGeo, tireMat, count);
+      const instRearWheel = new THREE.InstancedMesh(wheelGeo, tireMat, count);
+      const instBody = new THREE.InstancedMesh(bodyGeo, bodyMat, count);
+      const instSeat = new THREE.InstancedMesh(seatGeo, seatMat, count);
+      const instHandle = new THREE.InstancedMesh(handleGeo, handleMat, count);
+
+      const dummy = new THREE.Object3D();
+      const color = new THREE.Color();
+
+      function setPart(inst, idx, base, lx, ly, lz) {
+        const cos = Math.cos(base.yaw);
+        const sin = Math.sin(base.yaw);
+        dummy.position.set(
+          base.x + lx * cos + lz * sin,
+          base.y + ly,
+          base.z - lx * sin + lz * cos
+        );
+        dummy.rotation.set(0, base.yaw, 0);
+        dummy.updateMatrix();
+        inst.setMatrixAt(idx, dummy.matrix);
+      }
+
+      staticBikeTransforms.forEach((t, i) => {
+        // Offset Y tepat di atas permukaan lantai (+WHEEL_RADIUS untuk pusat roda)
+        setPart(instFrontWheel, i, t, 0, WHEEL_RADIUS, 0.56);
+        setPart(instRearWheel, i, t, 0, WHEEL_RADIUS, -0.56);
+        setPart(instBody, i, t, 0, WHEEL_RADIUS + 0.30, 0);
+        setPart(instSeat, i, t, 0, WHEEL_RADIUS + 0.56, -0.14);
+        setPart(instHandle, i, t, 0, WHEEL_RADIUS + 0.74, 0.48);
+
+        color.setHex(BIKE_COLORS[t.colorIdx]);
+        instBody.setColorAt(i, color);
+      });
+
+      [instFrontWheel, instRearWheel, instBody, instSeat, instHandle].forEach(m => {
+        m.castShadow = true;
+        m.receiveShadow = true;
+        scene.add(m);
+      });
+    })();
+
+    /**
+     * Membuat objek motor 3D menghadap +Z.
+     * Semua komponen disusun relatif terhadap titik kontak aspal (y = 0 berada di pusat roda + offset -WHEEL_RADIUS,
+     * sehingga saat group motor diletakkan pada y = surfaceY + WHEEL_RADIUS, bagian bawah ban menyentuh tepat surfaceY).
+     */
+    function createDynamicMotorcycle(bodyColorHex, withRider = false, riderShirtHex = 0x38bdf8) {
+      const motor = new THREE.Group();
+      const tireMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.85 });
+      const rimMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.6 });
+      const bodyMat = new THREE.MeshStandardMaterial({ color: bodyColorHex, roughness: 0.35, metalness: 0.3 });
+      const seatMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.7, roughness: 0.25 });
+
+      const wheelGeo = new THREE.CylinderGeometry(WHEEL_RADIUS, WHEEL_RADIUS, 0.15, 18);
+      wheelGeo.rotateZ(Math.PI / 2);
+
+      // Pusat roda berada pada local y = 0 (sehingga posisi Y group = surfaceY + WHEEL_RADIUS)
+      const frontWheel = new THREE.Mesh(wheelGeo, tireMat);
+      frontWheel.position.set(0, 0, 0.58);
+      frontWheel.castShadow = true;
+      motor.add(frontWheel);
+
+      const rearWheel = new THREE.Mesh(wheelGeo, tireMat);
+      rearWheel.position.set(0, 0, -0.58);
+      rearWheel.castShadow = true;
+      motor.add(rearWheel);
+
+      const rimGeo = new THREE.CylinderGeometry(0.15, 0.15, 0.16, 12);
+      rimGeo.rotateZ(Math.PI / 2);
+      const frontRim = new THREE.Mesh(rimGeo, rimMat);
+      frontRim.position.copy(frontWheel.position);
+      const rearRim = new THREE.Mesh(rimGeo, rimMat);
+      rearRim.position.copy(rearWheel.position);
+      motor.add(frontRim, rearRim);
+
+      // Bodi utama, jok, stang, lampu depan & belakang
+      const chassis = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.38, 1.36), bodyMat);
+      chassis.position.set(0, 0.28, 0);
+      chassis.castShadow = true;
+      motor.add(chassis);
+
+      const frontShield = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.55, 0.24), bodyMat);
+      frontShield.position.set(0, 0.52, 0.46);
+      frontShield.rotation.x = -0.22;
+      motor.add(frontShield);
+
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.14, 0.72), seatMat);
+      seat.position.set(0, 0.52, -0.16);
+      motor.add(seat);
+
+      const handlebar = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.06, 0.07), chromeMat);
+      handlebar.position.set(0, 0.78, 0.45);
+      motor.add(handlebar);
+
+      // Spion kiri & kanan + speedometer (terlihat jelas di POV First-Person Rani)
+      const mirrorL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.03), chromeMat);
+      mirrorL.position.set(-0.34, 0.90, 0.46);
+      const mirrorR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.03), chromeMat);
+      mirrorR.position.set(0.34, 0.90, 0.46);
+      const dashMeter = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.07, 0.10), new THREE.MeshBasicMaterial({ color: 0x0ea5e9 }));
+      dashMeter.position.set(0, 0.80, 0.50);
+      dashMeter.rotation.x = -0.5;
+      motor.add(mirrorL, mirrorR, dashMeter);
+
+      // Lampu depan & belakang
+      const headlight = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 0.06), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+      headlight.position.set(0, 0.62, 0.58);
+      const taillight = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.10, 0.05), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+      taillight.position.set(0, 0.48, -0.70);
+      motor.add(headlight, taillight);
+
+      // Pengendara (gabungan Cube/Box untuk badan dan Sphere untuk kepala)
+      if (withRider) {
+        const riderGroup = new THREE.Group();
+        const torso = new THREE.Mesh(
+          new THREE.BoxGeometry(0.42, 0.56, 0.28),
+          new THREE.MeshStandardMaterial({ color: riderShirtHex, roughness: 0.7 })
+        );
+        torso.position.set(0, 0.85, -0.12);
+        torso.rotation.x = 0.18;
+        torso.castShadow = true;
+
+        const head = new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3 }) // Helm putih
+        );
+        head.position.set(0, 1.28, -0.04);
+        head.castShadow = true;
+
+        riderGroup.add(torso, head);
+        motor.add(riderGroup);
+        motor.userData.riderGroup = riderGroup;
+      }
+
+      return motor;
+    }
+
+    // Motor Rani (berwarna biru langit UPI) + pengendara (disembunyikan saat POV Rani agar tidak menghalangi kamera)
+    const raniMotor = createDynamicMotorcycle(0x0284c7, true, 0xf43f5e);
+    scene.add(raniMotor);
+
+    /* ============================================================================
+     * 7. NPC MOTOR LALU-LALANG DI RAMP (3 UNIT LOOPING LANTAI 1 -> 7)
+     * ============================================================================ */
+    const npcs = [
+      { u: 0.4, speed: 0.52, rOffset: -0.75, mesh: createDynamicMotorcycle(0xef4444, true, 0xfbbf24) },
+      { u: 4.2, speed: 0.46, rOffset: 0.0,   mesh: createDynamicMotorcycle(0x10b981, true, 0x38bdf8) },
+      { u: 8.6, speed: 0.56, rOffset: 0.75,  mesh: createDynamicMotorcycle(0xa855f7, true, 0xf472b6) }
+    ];
+    npcs.forEach(npc => scene.add(npc.mesh));
+
+    function updateNPCs(dt) {
+      npcs.forEach(npc => {
+        npc.u += npc.speed * dt;
+        if (npc.u >= RAMP_U_MAX) npc.u -= RAMP_U_MAX;
+
+        // Hitung posisi sekarang & titik kecil di depannya untuk menentukan arah hadap + pitch
+        const r = R_RAMP + npc.rOffset;
+        const th0 = Math.PI - npc.u;
+        const x0 = CENTER_X + r * Math.cos(th0);
+        const z0 = CENTER_Z - r * Math.sin(th0);
+        const y0 = (npc.u / (2 * Math.PI)) * FLOOR_HEIGHT;
+
+        const uNext = npc.u + 0.04;
+        const th1 = Math.PI - uNext;
+        const x1 = CENTER_X + r * Math.cos(th1);
+        const z1 = CENTER_Z - r * Math.sin(th1);
+        const y1 = (uNext / (2 * Math.PI)) * FLOOR_HEIGHT;
+
+        const dx = x1 - x0;
+        const dy = y1 - y0;
+        const dz = z1 - z0;
+        const horizDist = Math.hypot(dx, dz);
+
+        const yaw = Math.atan2(dx, dz);
+        const pitch = Math.atan2(dy, horizDist);
+
+        // Terapkan offset WHEEL_RADIUS / cos(pitch) agar roda menyentuh persis permukaan miring ramp
+        npc.mesh.position.set(x0, y0 + WHEEL_RADIUS / Math.cos(pitch), z0);
+        npc.mesh.rotation.order = 'YXZ';
+        npc.mesh.rotation.y = yaw;
+        npc.mesh.rotation.x = -pitch;
+      });
+    }
+
+    /* ============================================================================
+     * 8. FISIKA GERAK RANI & DETEKSI PERMUKAAN/TUMBUKAN (ANTI-MELAYANG)
+     * ============================================================================ */
+    const rani = {
+      x: 3.5,
+      surfaceY: 0,
+      z: 13.0,
+      yaw: Math.PI,      // Menghadap -Z menuju Pak Asep & gerbang gedung parkir
+      pitch: 0,
+      speed: 0,
+      lookYawOffset: 0,
+      lookPitchOffset: 0
+    };
+
+    const keys = {};
+    window.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'Digit1') setPOV('rani');
+      if (e.code === 'Digit2') setPOV('asep');
+      if (e.code === 'Digit3') setPOV('drone');
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    // Mouse look ringan saat POV Rani agar pengguna bisa menoleh melihat sekitar
+    let isDragging = false;
+    let lastMouseX = 0;
+    let lastMouseY = 0;
+    renderer.domElement.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+    });
+    window.addEventListener('mouseup', () => { isDragging = false; });
+    window.addEventListener('mousemove', (e) => {
+      if (!isDragging || activePOV !== 'rani') return;
+      const dx = e.clientX - lastMouseX;
+      const dy = e.clientY - lastMouseY;
+      lastMouseX = e.clientX;
+      lastMouseY = e.clientY;
+      rani.lookYawOffset = THREE.MathUtils.clamp(rani.lookYawOffset - dx * 0.004, -1.2, 1.2);
+      rani.lookPitchOffset = THREE.MathUtils.clamp(rani.lookPitchOffset - dy * 0.003, -0.45, 0.45);
+    });
+
+    /**
+     * Menentukan apakah titik (x, z) berada di permukaan yang valid berdasarkan ketinggian saat ini,
+     * serta mengembalikan { valid, surfaceY, pitch, zoneLabel }.
+     * Ini mencegah motor melayang di udara atau menembus lantai di bawahnya.
+     */
+    function evaluateSurface(x, z, currentY, motorYaw) {
+      const dx = x - CENTER_X;
+      const dz = z - CENTER_Z;
+      const rCirc = Math.hypot(dx, dz);
+
+      // Radius efektif dalam sistem semi-oval
+      const rOval = Math.hypot(dx, dz / OVAL_Z_SCALE);
+      const nearestFloorIdx = THREE.MathUtils.clamp(Math.round(currentY / FLOOR_HEIGHT), 0, FLOOR_COUNT - 1);
+      const nearestFloorY = nearestFloorIdx * FLOOR_HEIGHT;
+
+      // 1) Cek area Ramp Spiral (radius 8.8 .. 13.2 dari pusat)
+      if (rCirc >= R_RAMP - RAMP_HALF_WIDTH + 0.15 && rCirc <= R_RAMP + RAMP_HALF_WIDTH - 0.15) {
+        const th = Math.atan2(-dz, dx); // Sudut polar [-PI, PI]
+        let uBase = Math.PI - th;
+        while (uBase < 0) uBase += 2 * Math.PI;
+        while (uBase >= 2 * Math.PI) uBase -= 2 * Math.PI;
+
+        let bestU = null;
+        let bestDiff = Infinity;
+        for (let k = -1; k <= RAMP_TURNS; k++) {
+          const uCand = uBase + k * 2 * Math.PI;
+          if (uCand < -0.15 || uCand > RAMP_U_MAX + 0.15) continue;
+          const uClamped = THREE.MathUtils.clamp(uCand, 0, RAMP_U_MAX);
+          const yCand = (uClamped / (2 * Math.PI)) * FLOOR_HEIGHT;
+          const diff = Math.abs(yCand - currentY);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            bestU = uClamped;
+          }
+        }
+
+        // Boleh naik/turun ramp jika selisih tinggi <= 1.4 meter dari posisi motor sekarang
+        if (bestU !== null && bestDiff <= 1.4) {
+          const rampY = (bestU / (2 * Math.PI)) * FLOOR_HEIGHT;
+
+          // Hitung kemiringan ramp tepat di sudut ini, lalu proyeksikan ke arah hadap motor
+          const p0 = getSpiralPoint(bestU);
+          const p1 = getSpiralPoint(bestU + 0.03);
+          const tx = p1.x - p0.x;
+          const tz = p1.z - p0.z;
+          const ty = p1.y - p0.y;
+          const tHoriz = Math.hypot(tx, tz);
+          const rampSlope = ty / tHoriz;
+
+          const forwardX = Math.sin(motorYaw);
+          const forwardZ = Math.cos(motorYaw);
+          const dotHeading = (forwardX * tx + forwardZ * tz) / tHoriz;
+          const directionalPitch = Math.atan(rampSlope * dotHeading);
+
+          const approxFloor = Math.min(7, Math.floor(rampY / FLOOR_HEIGHT) + 1);
+          return {
+            valid: true,
+            surfaceY: rampY,
+            pitch: directionalPitch,
+            zoneLabel: `Ramp Spiral (Menuju Lt. ${approxFloor})`
+          };
+        }
+      }
+
+      // 2) Cek jembatan penghubung Ramp <-> Dek Sayap A di setiap tingkat
+      if (
+        x >= CENTER_X - 15.8 && x <= CENTER_X - 10.2 &&
+        z >= CENTER_Z - 2.6 && z <= CENTER_Z + 2.6 &&
+        Math.abs(currentY - nearestFloorY) <= 1.2
+      ) {
+        return {
+          valid: true,
+          surfaceY: nearestFloorY,
+          pitch: 0,
+          zoneLabel: `Akses Lantai ${nearestFloorIdx + 1}A`
+        };
+      }
+
+      // 3) Cek Dek Parkir Semi-Oval (Lantai 1..7)
+      if (z <= CENTER_Z + 0.4 && rOval >= R_DECK_IN + 0.2 && rOval <= R_DECK_OUT - 0.5 && Math.abs(currentY - nearestFloorY) <= 1.2) {
+        const wing = dx < 0 ? 'A' : 'B';
+        return {
+          valid: true,
+          surfaceY: nearestFloorY,
+          pitch: 0,
+          zoneLabel: `Lantai ${nearestFloorIdx + 1}${wing}`
+        };
+      }
+
+      // 4) Cek Pelataran Dasar (Y = 0): halaman kampus, gerbang, pos Pak Asep, dan lantai dasar
+      if (currentY <= 0.9 && x >= -44 && x <= 44 && z >= -52 && z <= 32) {
+        return {
+          valid: true,
+          surfaceY: 0,
+          pitch: 0,
+          zoneLabel: z > -10 ? 'Area Gerbang & Pos Pak Asep' : 'Pelataran Dasar Gedung'
+        };
+      }
+
+      return { valid: false, surfaceY: currentY, pitch: 0, zoneLabel: 'Tepi Area' };
+    }
+
+    // Cek tumbukan horizontal terhadap meja Pak Asep, pilar gerbang, dan pilar kuning gedung
+    function collidesWithObstacle(x, z, currentY) {
+      // Meja pos Pak Asep, dinding lobi kaca, & pembatas lajur gerbang (hanya di lantai dasar)
+      if (currentY < 1.5) {
+        if (x > 4.6 && x < 7.4 && z > 2.4 && z < 5.4) return true;
+        // Pilar gapura gerbang
+        if (Math.hypot(x - (-3.5), z - 17) < 0.9) return true;
+        if (Math.hypot(x - 7.5, z - 17) < 0.9) return true;
+        // Dinding kaca kiri & kanan pintu masuk utama (z = -1.8)
+        if (z > -2.35 && z < -1.25 && Math.abs(x) > 7.1) return true;
+        // Pembatas jalur masuk di lorong gerbang (z = -2.8)
+        for (let i = 0; i < ENTRANCE_TOTEMS_X.length; i++) {
+          if (Math.hypot(x - ENTRANCE_TOTEMS_X[i], z - (-2.8)) < 0.65) return true;
+        }
+      }
+
+      // Pilar kuning gedung parkir (ada di seluruh lantai)
+      for (let i = 0; i < PILLAR_ANGLES.length; i++) {
+        const th = PILLAR_ANGLES[i];
+        for (let j = 0; j < PILLAR_RADII.length; j++) {
+          const p = ovalPos(PILLAR_RADII[j], th);
+          if (Math.hypot(x - p.x, z - p.z) < 0.72) return true;
+        }
+      }
+      return false;
+    }
+
+    function updateRani(dt) {
+      const accel = (keys['ShiftLeft'] || keys['ShiftRight']) ? 12.5 : 8.2;
+      const turnRate = 2.15;
+
+      let throttle = 0;
+      if (keys['KeyW'] || keys['ArrowUp']) throttle += 1;
+      if (keys['KeyS'] || keys['ArrowDown']) throttle -= 1;
+
+      let steer = 0;
+      if (keys['KeyA'] || keys['ArrowLeft']) steer += 1;  // +Yaw = belok kiri
+      if (keys['KeyD'] || keys['ArrowRight']) steer -= 1; // -Yaw = belok kanan
+
+      if (throttle !== 0) {
+        rani.speed += throttle * accel * dt;
+      } else {
+        rani.speed *= Math.pow(0.06, dt); // Redaman alami
+      }
+      const maxSpeed = (keys['ShiftLeft'] || keys['ShiftRight']) ? 11.5 : 7.2;
+      rani.speed = THREE.MathUtils.clamp(rani.speed, -4.0, maxSpeed);
+
+      if (Math.abs(rani.speed) > 0.05 || steer !== 0) {
+        const steerDir = rani.speed >= -0.05 ? 1 : -1;
+        rani.yaw += steer * turnRate * steerDir * dt;
+      }
+
+      const nextX = rani.x + Math.sin(rani.yaw) * rani.speed * dt;
+      const nextZ = rani.z + Math.cos(rani.yaw) * rani.speed * dt;
+
+      const surf = evaluateSurface(nextX, nextZ, rani.surfaceY, rani.yaw);
+      if (surf.valid && !collidesWithObstacle(nextX, nextZ, surf.surfaceY)) {
+        rani.x = nextX;
+        rani.z = nextZ;
+        rani.surfaceY = surf.surfaceY;
+        rani.pitch = THREE.MathUtils.lerp(rani.pitch, surf.pitch, Math.min(1, dt * 12));
+      } else {
+        // Coba geser sumbu X atau Z saja (wall sliding) agar tidak tersangkut kaku
+        const surfX = evaluateSurface(nextX, rani.z, rani.surfaceY, rani.yaw);
+        if (surfX.valid && !collidesWithObstacle(nextX, rani.z, surfX.surfaceY)) {
+          rani.x = nextX;
+          rani.surfaceY = surfX.surfaceY;
+        } else {
+          const surfZ = evaluateSurface(rani.x, nextZ, rani.surfaceY, rani.yaw);
+          if (surfZ.valid && !collidesWithObstacle(rani.x, nextZ, surfZ.surfaceY)) {
+            rani.z = nextZ;
+            rani.surfaceY = surfZ.surfaceY;
+          } else {
+            rani.speed = 0;
+          }
+        }
+      }
+
+      // Sinkronkan objek Motor 3D Rani dengan posisi, offset tinggi roda, yaw, dan pitch ramp
+      raniMotor.position.set(
+        rani.x,
+        rani.surfaceY + WHEEL_RADIUS / Math.cos(rani.pitch),
+        rani.z
+      );
+      raniMotor.rotation.order = 'YXZ';
+      raniMotor.rotation.y = rani.yaw;
+      raniMotor.rotation.x = -rani.pitch;
+
+      // Update telemetri & dialog Scene 6 (jarak < 5 meter dari Pak Asep saat POV Rani)
+      const distToAsep = Math.hypot(rani.x - PAK_ASEP_POS.x, rani.z - PAK_ASEP_POS.z, rani.surfaceY - PAK_ASEP_POS.y);
+      const currentSurf = evaluateSurface(rani.x, rani.z, rani.surfaceY, rani.yaw);
+      document.getElementById('tel-pos').textContent = `X: ${rani.x.toFixed(1)}, Y: ${rani.surfaceY.toFixed(1)}, Z: ${rani.z.toFixed(1)}`;
+      document.getElementById('tel-zone').textContent = currentSurf.zoneLabel;
+      document.getElementById('tel-dist').textContent = `${distToAsep.toFixed(1)} m`;
+
+      const dialogEl = document.getElementById('dialog-overlay');
+      if (activePOV === 'rani' && distToAsep < 5.0) {
+        dialogEl.classList.add('visible');
+      } else {
+        dialogEl.classList.remove('visible');
+      }
+    }
+
+    /* ============================================================================
+     * 9. TIGA MODE POV KAMERA (RANI / PAK ASEP / DRONE)
+     * ============================================================================
+     * Penjelasan Logika Kamera:
+     * 1) POV Rani: Kamera ditempatkan pada ketinggian RANI_EYE_HEIGHT (1.6m) tepat di atas
+     *    motor Rani, ikut bergerak & berotasi mengikuti yaw motor serta pitch tanjakan ramp.
+     * 2) POV Pak Asep: Kamera diam di (6, 1.6, 5) menatap langsung ke arah monitor 3D (6, 1.38, 3.25).
+     * 3) POV Drone: Kamera terbang di luar gedung pada ketinggian tetap Y = 40, mengorbit
+     *    mengelilingi pusat gedung (CENTER_X, CENTER_Z) dengan Math.cos & Math.sin dan selalu
+     *    memanggil camera.lookAt ke tengah gedung.
+     * ============================================================================ */
+    let activePOV = 'rani';
+    let droneAngle = 0.6;
+
+    function setPOV(mode) {
+      activePOV = mode;
+      document.getElementById('btn-pov-rani').classList.toggle('active', mode === 'rani');
+      document.getElementById('btn-pov-asep').classList.toggle('active', mode === 'asep');
+      document.getElementById('btn-pov-drone').classList.toggle('active', mode === 'drone');
+
+      // Sembunyikan pengendara Rani saat POV First-Person agar kepala helm tidak menutupi lensa kamera
+      if (raniMotor.userData.riderGroup) {
+        raniMotor.userData.riderGroup.visible = (mode !== 'rani');
+      }
+      // Sembunyikan tubuh Pak Asep saat berada di POV Pak Asep
+      pakAsepMesh.visible = (mode !== 'asep');
+
+      if (mode !== 'rani') {
+        document.getElementById('dialog-overlay').classList.remove('visible');
+      }
+    }
+
+    document.getElementById('btn-pov-rani').addEventListener('click', () => setPOV('rani'));
+    document.getElementById('btn-pov-asep').addEventListener('click', () => setPOV('asep'));
+    document.getElementById('btn-pov-drone').addEventListener('click', () => setPOV('drone'));
+    setPOV('rani');
+
+    function updateCamera(dt) {
+      if (activePOV === 'rani') {
+        // Ketinggian kamera tepat 1.6m di atas permukaan jalan/ramp, posisi sedikit di belakang stang
+        const camOffsetLocal = new THREE.Vector3(0, RANI_EYE_HEIGHT - WHEEL_RADIUS, -0.18);
+        const worldCamPos = camOffsetLocal.applyEuler(raniMotor.rotation).add(raniMotor.position);
+        camera.position.copy(worldCamPos);
+
+        // Titik pandang di depan motor mengikuti yaw + pitch ramp (ditambah look offset mouse opsional)
+        const lookYaw = rani.yaw + rani.lookYawOffset;
+        const lookPitch = rani.pitch + rani.lookPitchOffset;
+        const lookDir = new THREE.Vector3(
+          Math.sin(lookYaw) * Math.cos(lookPitch),
+          Math.sin(lookPitch),
+          Math.cos(lookYaw) * Math.cos(lookPitch)
+        );
+        camera.lookAt(worldCamPos.clone().addScaledVector(lookDir, 12));
+      } else if (activePOV === 'asep') {
+        // Kamera diam di posisi Pak Asep (X: 6, Y: 1.6, Z: 5) menghadap meja dan monitor 3D
+        camera.position.set(PAK_ASEP_POS.x, PAK_ASEP_CAM_Y, PAK_ASEP_POS.z);
+        camera.lookAt(6, 1.38, 3.25);
+      } else if (activePOV === 'drone') {
+        // Kamera drone mengorbit di luar gedung pada ketinggian Y = 40
+        droneAngle += 0.22 * dt;
+        const DRONE_RADIUS = 52;
+        const dx = CENTER_X + DRONE_RADIUS * Math.cos(droneAngle);
+        const dz = CENTER_Z + DRONE_RADIUS * Math.sin(droneAngle);
+        camera.position.set(dx, 40, dz);
+        camera.lookAt(CENTER_X, 10, CENTER_Z);
+      }
+    }
+
+    /* ============================================================================
+     * 10. SIMULASI DASHBOARD & RENDER CANVAS TEXTURE MONITOR PAK ASEP
+     * ============================================================================ */
+    const TOTAL_SLOTS = 2800;
+    const FLOOR_CAPACITY = 200;
+    // Urutan sesuai spesifikasi: Lantai 7b, 7a, 6b, 6a, ..., 1a (14 lantai x 200 = 2800)
+    const FLOOR_IDS = ['7b', '7a', '6b', '6a', '5b', '5a', '4b', '4a', '3b', '3a', '2b', '2a', '1b', '1a'];
+
+    const simState = {
+      running: false,
+      minutes: 6 * 60, // Dimulai dari 06:00
+      speed: 3,
+      accumulator: 0,
+      floors: {}
+    };
+
+    function initFloorCounts() {
+      FLOOR_IDS.forEach(id => { simState.floors[id] = 0; });
+    }
+    initFloorCounts();
+
+    function formatTime(totalMins) {
+      const m = Math.floor(totalMins) % (24 * 60);
+      const hh = String(Math.floor(m / 60)).padStart(2, '0');
+      const mm = String(m % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function getTotalUsed() {
+      let sum = 0;
+      FLOOR_IDS.forEach(id => { sum += simState.floors[id]; });
+      return sum;
+    }
+
+    // Bangun daftar lantai di HUD HTML
+    const hudFloorListEl = document.getElementById('hud-floor-list');
+    FLOOR_IDS.forEach(id => {
+      const item = document.createElement('div');
+      item.className = 'floor-item';
+      item.innerHTML = `
+        <div class="floor-item-top">
+          <span>Lantai ${id}</span>
+          <span id="hud-fl-txt-${id}">0/200</span>
+        </div>
+        <div class="floor-bar"><div class="floor-bar-fill" id="hud-fl-bar-${id}"></div></div>
+      `;
+      hudFloorListEl.appendChild(item);
+    });
+
+    function drawMonitorCanvas() {
+      const used = getTotalUsed();
+      const free = TOTAL_SLOTS - used;
+      const pct = ((used / TOTAL_SLOTS) * 100).toFixed(1);
+      const clockStr = formatTime(simState.minutes);
+
+      // Latar utama monitor
+      mCtx.fillStyle = '#0b1220';
+      mCtx.fillRect(0, 0, 1024, 640);
+
+      // Header dashboard
+      mCtx.fillStyle = '#1e3a8a';
+      mCtx.fillRect(0, 0, 1024, 78);
+      mCtx.fillStyle = '#ffffff';
+      mCtx.font = 'bold 30px Segoe UI, sans-serif';
+      mCtx.textAlign = 'left';
+      mCtx.fillText('SMART PARKING UPI v4.3', 28, 49);
+
+      mCtx.fillStyle = '#facc15';
+      mCtx.font = 'bold 32px Consolas, monospace';
+      mCtx.textAlign = 'right';
+      mCtx.fillText(`JAM: ${clockStr}`, 992, 50);
+
+      // 4 Kartu KPI di baris atas
+      const kpis = [
+        { label: 'TOTAL SLOT', val: String(TOTAL_SLOTS), col: '#f8fafc' },
+        { label: 'TERISI', val: String(used), col: '#38bdf8' },
+        { label: 'KOSONG', val: String(free), col: '#4ade80' },
+        { label: 'KETERISIAN', val: `${pct}%`, col: '#facc15' }
+      ];
+      kpis.forEach((k, idx) => {
+        const kx = 28 + idx * 244;
+        const ky = 98;
+        mCtx.fillStyle = '#162238';
+        mCtx.fillRect(kx, ky, 228, 92);
+        mCtx.strokeStyle = '#334155';
+        mCtx.lineWidth = 2;
+        mCtx.strokeRect(kx, ky, 228, 92);
+
+        mCtx.fillStyle = '#94a3b8';
+        mCtx.font = 'bold 16px Segoe UI, sans-serif';
+        mCtx.textAlign = 'left';
+        mCtx.fillText(k.label, kx + 16, ky + 30);
+
+        mCtx.fillStyle = k.col;
+        mCtx.font = 'bold 36px Segoe UI, sans-serif';
+        mCtx.fillText(k.val, kx + 16, ky + 74);
+      });
+
+      // Judul daftar 14 lantai
+      mCtx.fillStyle = '#cbd5e1';
+      mCtx.font = 'bold 20px Segoe UI, sans-serif';
+      mCtx.textAlign = 'left';
+      mCtx.fillText('KAPASITAS PER LANTAI (7b s/d 1a)', 28, 226);
+
+      // Grid 2 kolom x 7 baris untuk Lantai 7b, 7a, 6b ... 1a
+      FLOOR_IDS.forEach((id, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const bx = 28 + col * 490;
+        const by = 242 + row * 54;
+        const cnt = simState.floors[id];
+        const ratio = cnt / FLOOR_CAPACITY;
+
+        mCtx.fillStyle = '#131d31';
+        mCtx.fillRect(bx, by, 476, 44);
+        mCtx.strokeStyle = '#293548';
+        mCtx.lineWidth = 1.5;
+        mCtx.strokeRect(bx, by, 476, 44);
+
+        mCtx.fillStyle = '#f1f5f9';
+        mCtx.font = 'bold 19px Segoe UI, sans-serif';
+        mCtx.textAlign = 'left';
+        mCtx.fillText(`Lantai ${id}`, bx + 14, by + 28);
+
+        // Progress bar
+        mCtx.fillStyle = '#1e293b';
+        mCtx.fillRect(bx + 130, by + 15, 220, 14);
+        mCtx.fillStyle = ratio >= 0.95 ? '#ef4444' : (ratio >= 0.7 ? '#f59e0b' : '#22c55e');
+        mCtx.fillRect(bx + 130, by + 15, Math.round(220 * ratio), 14);
+
+        mCtx.fillStyle = '#e2e8f0';
+        mCtx.font = 'bold 19px Consolas, monospace';
+        mCtx.textAlign = 'right';
+        mCtx.fillText(`${cnt}/${FLOOR_CAPACITY}`, bx + 460, by + 28);
+      });
+
+      monitorTexture.needsUpdate = true;
+    }
+
+    function syncDashboardUI() {
+      const used = getTotalUsed();
+      const free = TOTAL_SLOTS - used;
+      const pct = ((used / TOTAL_SLOTS) * 100).toFixed(1);
+
+      document.getElementById('hud-clock').textContent = formatTime(simState.minutes);
+      document.getElementById('hud-used').textContent = used;
+      document.getElementById('hud-free').textContent = free;
+      document.getElementById('hud-pct').textContent = `${pct}%`;
+
+      FLOOR_IDS.forEach(id => {
+        const cnt = simState.floors[id];
+        const ratio = cnt / FLOOR_CAPACITY;
+        const colorHex = ratio >= 0.95 ? '#ef4444' : (ratio >= 0.7 ? '#f59e0b' : '#22c55e');
+
+        const txtEl = document.getElementById(`hud-fl-txt-${id}`);
+        const barEl = document.getElementById(`hud-fl-bar-${id}`);
+        if (txtEl) txtEl.textContent = `${cnt}/${FLOOR_CAPACITY}`;
+        if (barEl) {
+          barEl.style.width = `${(ratio * 100).toFixed(1)}%`;
+          barEl.style.background = colorHex;
+        }
+        // Sinkronkan indikator warna 3D di fasad gedung
+        if (floorStatusMeshes[id]) {
+          floorStatusMeshes[id].color.set(colorHex);
+        }
+      });
+
+      drawMonitorCanvas();
+    }
+
+    // Tambah motor masuk secara acak ke lantai yang masih tersedia
+    function addVehiclesRandom(count) {
+      let added = 0;
+      for (let i = 0; i < count; i++) {
+        const available = FLOOR_IDS.filter(id => simState.floors[id] < FLOOR_CAPACITY);
+        if (available.length === 0) break;
+        const pick = available[Math.floor(Math.random() * available.length)];
+        simState.floors[pick] += 1;
+        added++;
+      }
+      if (added > 0) syncDashboardUI();
+    }
+
+    function removeVehiclesRandom(count) {
+      let removed = 0;
+      for (let i = 0; i < count; i++) {
+        const occupied = FLOOR_IDS.filter(id => simState.floors[id] > 0);
+        if (occupied.length === 0) break;
+        const pick = occupied[Math.floor(Math.random() * occupied.length)];
+        simState.floors[pick] -= 1;
+        removed++;
+      }
+      if (removed > 0) syncDashboardUI();
+    }
+
+    // Event tombol Simulasi
+    document.getElementById('btn-start').addEventListener('click', () => { simState.running = true; });
+    document.getElementById('btn-pause').addEventListener('click', () => { simState.running = false; });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      simState.running = false;
+      simState.minutes = 6 * 60;
+      simState.accumulator = 0;
+      initFloorCounts();
+      syncDashboardUI();
+    });
+    document.getElementById('btn-in').addEventListener('click', () => addVehiclesRandom(15));
+    document.getElementById('btn-out').addEventListener('click', () => removeVehiclesRandom(15));
+
+    const speedSlider = document.getElementById('slider-speed');
+    speedSlider.addEventListener('input', () => {
+      simState.speed = Number(speedSlider.value);
+      document.getElementById('speed-label').textContent = `${simState.speed}x`;
+    });
+
+    document.getElementById('btn-toggle-floors').addEventListener('click', (e) => {
+      const hidden = hudFloorListEl.classList.toggle('hidden');
+      e.target.textContent = hidden
+        ? 'Tampilkan Kapasitas 14 Lantai (7b - 1a) ▼'
+        : 'Sembunyikan Kapasitas 14 Lantai ▲';
+    });
+
+    function updateSimulation(dt) {
+      if (!simState.running) return;
+      simState.accumulator += dt * simState.speed;
+
+      // Setiap 0.45 detik * speed, jam simulasi bertambah 1 menit dan motor masuk secara acak
+      if (simState.accumulator >= 0.45) {
+        const ticks = Math.floor(simState.accumulator / 0.45);
+        simState.accumulator -= ticks * 0.45;
+        simState.minutes += ticks;
+
+        const used = getTotalUsed();
+        if (used < TOTAL_SLOTS) {
+          let enterTotal = 0;
+          for (let t = 0; t < ticks; t++) {
+            enterTotal += Math.floor(Math.random() * 7) + 2; // 2..8 motor masuk per menit
+          }
+          addVehiclesRandom(Math.min(enterTotal, TOTAL_SLOTS - used));
+        } else {
+          syncDashboardUI();
+        }
+      }
+    }
+
+    // Gambar awal dashboard & monitor 3D
+    syncDashboardUI();
+
+    /* ============================================================================
+     * 11. ANIMATION LOOP & RESIZE HANDLER
+     * ============================================================================ */
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      updateNPCs(dt);
+      updateRani(dt);
+      updateCamera(dt);
+      updateSimulation(dt);
+
+      renderer.render(scene, camera);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
